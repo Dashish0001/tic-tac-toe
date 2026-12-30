@@ -1,0 +1,535 @@
+
+/* =====================================
+   1. VARIABLES
+===================================== */
+
+:root {
+    --blue: #2563eb;
+    --red: #dc2626;
+
+    --text: #1e293b;
+    --muted: #64748b;
+
+    --blue-bg: #eff6ff;
+    --red-bg: #fef2f2;
+
+    --surface: #ffffff;
+
+    --transition: 250ms ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   2. PAGE
+===================================== */
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px 16px;
+
+    font-family: "Segoe UI", Inter, sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 10% 10%, #dbeafe, transparent 35%),
+        radial-gradient(circle at 90% 90%, #e0e7ff, transparent 35%),
+        #f1f5f9;
+}
+
+
+/* =====================================
+   3. MAIN CARD
+===================================== */
+
+.game-container {
+    width: min(100%, 460px);
+
+    padding: clamp(20px, 5vw, 32px);
+
+    border: 2px solid #e2e8f0;
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.10);
+
+    text-align: center;
+
+    transition:
+        background 350ms ease,
+        border-color 350ms ease,
+        box-shadow 350ms ease;
+
+    animation: enter 550ms ease both;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   4. HEADER
+===================================== */
+
+.game-logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+    color: var(--blue);
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 36px);
+    letter-spacing: -1.5px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+    margin-bottom: 26px;
+}
+
+
+/* =====================================
+   5. SETUP
+===================================== */
+
+.player-setup {
+    display: grid;
+    gap: 14px;
+    text-align: left;
+}
+
+.setup-field {
+    display: grid;
+    gap: 7px;
+}
+
+.setup-field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.x-label,
+.legend-x {
+    color: var(--blue);
+}
+
+.o-label,
+.legend-o {
+    color: var(--red);
+}
+
+.setup-field input,
+.setup-field select {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 11px 13px;
+
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.setup-field input:hover,
+.setup-field select:hover {
+    border-color: #94a3b8;
+}
+
+.setup-field input:focus,
+.setup-field select:focus {
+    border-color: var(--blue);
+    background: white;
+
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+
+/* =====================================
+   6. BUTTONS
+===================================== */
+
+button {
+    font-family: inherit;
+}
+
+#start-btn,
+#restart-btn {
+    min-height: 45px;
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 11px;
+
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        transform 200ms ease,
+        background 250ms ease,
+        box-shadow 250ms ease;
+}
+
+#start-btn {
+    background: #334155;
+    margin-top: 3px;
+}
+
+#start-btn:hover {
+    background: #1e293b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #33415530;
+}
+
+#restart-btn {
+    background: var(--blue);
+}
+
+#restart-btn:hover {
+    filter: brightness(0.9);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   7. STATUS
+===================================== */
+
+.game-info {
+    min-height: 65px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 5px;
+
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+.turn-indicator {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #94a3b8;
+}
+
+#game-status {
+    font-size: 16px;
+    font-weight: 750;
+    color: var(--text);
+}
+
+.game-container.player-x #game-status {
+    color: var(--blue);
+}
+
+.game-container.player-o #game-status {
+    color: var(--red);
+}
+
+.game-container.player-x .turn-indicator {
+    background: var(--blue);
+    box-shadow: 0 0 12px #2563eb80;
+}
+
+.game-container.player-o .turn-indicator {
+    background: var(--red);
+    box-shadow: 0 0 12px #dc262680;
+}
+
+
+/* =====================================
+   8. BOARD
+===================================== */
+
+.gameboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 9px;
+    padding: 9px;
+
+    width: 100%;
+
+    border-radius: 16px;
+    background: #e2e8f0;
+
+    transition: background 350ms ease;
+}
+
+.cell {
+    aspect-ratio: 1;
+
+    min-width: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #94a3b820;
+    border-radius: 12px;
+
+    background: white;
+
+    font-size: clamp(38px, 10vw, 58px);
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        transform 180ms ease,
+        background 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.game-container .cell.marker-x {
+    color: var(--blue);
+}
+
+.game-container .cell.marker-o {
+    color: var(--red);
+}
+
+.cell:not(:disabled):hover {
+    transform: scale(0.95);
+    box-shadow: 0 5px 15px #0f172a15;
+}
+
+.game-container.player-x .cell:not(:disabled):hover {
+    background: #bfdbfe;
+}
+
+.game-container.player-o .cell:not(:disabled):hover {
+    background: #fecaca;
+}
+
+.cell:disabled {
+    cursor: default;
+}
+
+.cell.marker-x,
+.cell.marker-o {
+    animation: markerPop 300ms cubic-bezier(.2, .8, .2, 1.2);
+}
+
+@keyframes markerPop {
+    from {
+        transform: scale(0.45);
+        opacity: 0.3;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* =====================================
+   9. PLAYER THEMES
+===================================== */
+
+.game-container.player-x {
+    background: var(--blue-bg);
+    border-color: #93c5fd;
+
+    box-shadow: 0 20px 60px #2563eb15;
+}
+
+.game-container.player-x .gameboard {
+    background: #bfdbfe;
+}
+
+.game-container.player-x .cell {
+    background: #eff6ff;
+}
+
+.game-container.player-o {
+    background: var(--red-bg);
+    border-color: #fca5a5;
+
+    box-shadow: 0 20px 60px #dc262615;
+}
+
+.game-container.player-o .gameboard {
+    background: #fecaca;
+}
+
+.game-container.player-o .cell {
+    background: #fff1f2;
+}
+
+
+/* =====================================
+   10. FOOTER
+===================================== */
+
+.game-footer {
+    display: grid;
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.player-legend {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+#restart-btn {
+    width: 100%;
+}
+
+
+/* =====================================
+   11. ROBOT THINKING INDICATOR
+===================================== */
+
+.game-container.thinking #game-status::after {
+    content: "";
+    display: inline-block;
+
+    width: 16px;
+    height: 16px;
+
+    margin-left: 7px;
+
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+
+    border-radius: 50%;
+
+    vertical-align: middle;
+
+    animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================
+   12. RESPONSIVE
+===================================== */
+
+@media (max-width: 480px) {
+    body {
+        padding: 14px 10px;
+    }
+
+    .game-container {
+        padding: 20px 16px;
+        border-radius: 19px;
+    }
+
+    .gameboard {
+        gap: 7px;
+        padding: 7px;
+    }
+
+    .cell {
+        border-radius: 9px;
+    }
+}
+
+@media (max-height: 700px) {
+    body {
+        align-items: start;
+    }
+
+    .game-container {
+        margin: auto;
+    }
+
+    .subtitle {
+        margin-bottom: 16px;
+    }
+
+    .player-setup {
+        gap: 9px;
+    }
+
+    .game-info {
+        min-height: 48px;
+    }
+
+    .game-footer {
+        margin-top: 14px;
+    }
+}
+
+
+/* =====================================
+   13. ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
